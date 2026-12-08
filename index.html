@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cena de Navidad | Dos propuestas de menú</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #faf6ee;
+      color: #242b26;
+      font: 1rem/1.55 system-ui, sans-serif;
+    }
+    header {
+      padding: clamp(3rem, 8vw, 6rem) 1.25rem;
+      text-align: center;
+      background: #123a2d;
+      color: #fff8e9;
+      border-bottom: 5px solid #c58b50;
+    }
+    h1, h2 { font-family: Georgia, serif; line-height: 1.1; }
+    h1 { margin: 0; font-size: clamp(2.5rem, 7vw, 5rem); }
+    header p { margin: 1rem 0 0; }
+    main {
+      width: min(64rem, calc(100% - 2rem));
+      margin: clamp(1.5rem, 5vw, 3.5rem) auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+    article {
+      background: #fffdf8;
+      border: 1px solid #dfd6c8;
+      border-top: 5px solid #962e3d;
+      border-radius: 1rem;
+      padding: clamp(1.25rem, 4vw, 2rem);
+    }
+    article + article { border-top-color: #2c6049; }
+    h2 { margin: 0 0 1.5rem; font-size: clamp(1.65rem, 4vw, 2.25rem); }
+    dl { margin: 0; }
+    dl div { padding: .85rem 0; border-top: 1px solid #e9e1d5; }
+    dt { color: #7e2834; font-weight: 700; }
+    dd { margin: .2rem 0 0; }
+    button {
+      margin-top: .75rem;
+      padding: .55rem .85rem;
+      border: 1px solid #2c6049;
+      border-radius: .5rem;
+      background: transparent;
+      color: #123a2d;
+      font: inherit;
+      cursor: pointer;
+    }
+    button[aria-pressed="true"] { background: #123a2d; color: #fff8e9; }
+    button:focus-visible { outline: 3px solid #962e3d; outline-offset: 3px; }
+    @media (max-width: 40rem) { main { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Cena de Navidad</h1>
+    <p>Dos propuestas de menú para compartir en Nochebuena.</p>
+  </header>
+  <main>
+    <article aria-labelledby="tradicional">
+      <h2 id="tradicional">Menú tradicional</h2>
+      <dl>
+        <div><dt>Entrada</dt><dd>Vitel toné con alcaparras y pan tostado.</dd></div>
+        <div><dt>Plato principal</dt><dd>Pavo al horno con papas doradas y ensalada rusa.</dd></div>
+        <div><dt>Postre</dt><dd>Pan dulce con helado de vainilla.</dd></div>
+      </dl>
+      <button type="button" aria-pressed="false" aria-label="Elegir menú tradicional" hidden>Elegir menú</button>
+    </article>
+    <article aria-labelledby="vegetariano">
+      <h2 id="vegetariano">Menú vegetariano</h2>
+      <dl>
+        <div><dt>Entrada</dt><dd>Tostadas con tomate, albahaca y ricota.</dd></div>
+        <div><dt>Plato principal</dt><dd>Tarta de calabaza, espinaca y queso con ensalada fresca.</dd></div>
+        <div><dt>Postre</dt><dd>Copa de frutillas y duraznos con crema batida.</dd></div>
+      </dl>
+      <button type="button" aria-pressed="false" aria-label="Elegir menú vegetariano" hidden>Elegir menú</button>
+    </article>
+  </main>
+  <script>
+    const buttons = document.querySelectorAll('main button');
+
+    buttons.forEach((button) => {
+      button.hidden = false;
+      button.addEventListener('click', () => {
+        buttons.forEach((option) => {
+          const selected = option === button;
+          option.setAttribute('aria-pressed', String(selected));
+          option.textContent = selected ? 'Menú elegido' : 'Elegir menú';
+          const menu = option.closest('article').querySelector('h2').textContent.toLowerCase();
+          option.setAttribute('aria-label', selected ? `Menú elegido: ${menu}` : `Elegir ${menu}`);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
